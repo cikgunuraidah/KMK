@@ -1,0 +1,201 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidTeacherProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'school', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == request.auth.uid && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && (!('school' in data) || (data.school is string && data.school.size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuestion(data) {
+      return data.keys().hasAll([
+          'ownerUid', 'semester', 'topic', 'difficulty', 'type',
+          'prompt', 'correctAnswer', 'points', 'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerUid', 'semester', 'topic', 'subtopic', 'difficulty', 'type',
+          'prompt', 'excerpt', 'imageUrl', 'options', 'correctAnswer',
+          'answerScheme', 'explanation', 'hint', 'points', 'isDemo', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerUid is string && data.ownerUid == request.auth.uid && isValidId(data.ownerUid)
+        && data.semester in ['1', '2', '3']
+        && data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 120
+        && (!('subtopic' in data) || (data.subtopic is string && data.subtopic.size() <= 120))
+        && data.difficulty in ['asas', 'sederhana', 'tinggi']
+        && data.type in [
+          'mcq', 'true_false', 'matching', 'fill_blank', 'chronology',
+          'short_response', 'kbat', 'subjective', 'text_excerpt'
+        ]
+        && data.prompt is string && data.prompt.size() >= 1 && data.prompt.size() <= 2000
+        && (!('excerpt' in data) || (data.excerpt is string && data.excerpt.size() <= 4000))
+        && (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 1000))
+        && (!('options' in data) || (
+          data.options is list && data.options.size() <= 8
+          && (data.options.size() == 0 || (data.options[0] is string && data.options[0].size() <= 400))
+        ))
+        && data.correctAnswer is string && data.correctAnswer.size() <= 1000
+        && (!('answerScheme' in data) || (data.answerScheme is string && data.answerScheme.size() <= 2000))
+        && (!('explanation' in data) || (data.explanation is string && data.explanation.size() <= 2000))
+        && (!('hint' in data) || (data.hint is string && data.hint.size() <= 500))
+        && (data.points is int || data.points is float) && data.points >= 10 && data.points <= 1000
+        && data.isDemo is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMatch(data) {
+      return data.keys().hasAll([
+          'teacherUid', 'roomCode', 'title', 'topic', 'semester', 'mode',
+          'status', 'totalQuestions', 'participantCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'teacherUid', 'roomCode', 'title', 'topic', 'semester', 'mode',
+          'status', 'totalQuestions', 'participantCount', 'teamsSummary',
+          'questionAnalytics', 'awards', 'createdAt', 'updatedAt'
+        ])
+        && data.teacherUid is string && data.teacherUid == request.auth.uid && isValidId(data.teacherUid)
+        && data.roomCode is string && data.roomCode.size() >= 4 && data.roomCode.size() <= 12 && data.roomCode.matches('^[A-Z0-9]+$')
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.topic is string && data.topic.size() >= 1 && data.topic.size() <= 120
+        && data.semester in ['1', '2', '3']
+        && data.mode is string && data.mode.size() >= 1 && data.mode.size() <= 60
+        && data.status in ['lobby', 'active', 'paused', 'finished']
+        && (data.totalQuestions is int || data.totalQuestions is float) && data.totalQuestions >= 1 && data.totalQuestions <= 100
+        && (data.participantCount is int || data.participantCount is float) && data.participantCount >= 0 && data.participantCount <= 200
+        && (!('teamsSummary' in data) || (
+          data.teamsSummary is list && data.teamsSummary.size() <= 16
+          && (data.teamsSummary.size() == 0 || data.teamsSummary[0] is map)
+        ))
+        && (!('questionAnalytics' in data) || (
+          data.questionAnalytics is list && data.questionAnalytics.size() <= 60
+          && (data.questionAnalytics.size() == 0 || data.questionAnalytics[0] is map)
+        ))
+        && (!('awards' in data) || (
+          data.awards is list && data.awards.size() <= 12
+          && (data.awards.size() == 0 || data.awards[0] is map)
+        ))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReflection(data, matchId) {
+      return data.keys().hasAll([
+          'matchId', 'teacherUid', 'studentName', 'teamName',
+          'newKnowledge', 'unmasteredTopic', 'teamworkFeedback', 'actionPlan', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'matchId', 'teacherUid', 'studentName', 'teamName',
+          'newKnowledge', 'unmasteredTopic', 'teamworkFeedback', 'actionPlan', 'createdAt'
+        ])
+        && data.matchId is string && data.matchId == matchId && isValidId(data.matchId)
+        && data.teacherUid is string && data.teacherUid == request.auth.uid && isValidId(data.teacherUid)
+        && data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 80
+        && data.teamName is string && data.teamName.size() >= 1 && data.teamName.size() <= 80
+        && data.newKnowledge is string && data.newKnowledge.size() >= 1 && data.newKnowledge.size() <= 1000
+        && data.unmasteredTopic is string && data.unmasteredTopic.size() >= 1 && data.unmasteredTopic.size() <= 1000
+        && data.teamworkFeedback is string && data.teamworkFeedback.size() >= 1 && data.teamworkFeedback.size() <= 1000
+        && data.actionPlan is string && data.actionPlan.size() >= 1 && data.actionPlan.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    match /teachers/{teacherId} {
+      allow get: if isSignedIn() && isValidId(teacherId) && request.auth.uid == teacherId;
+      allow list: if false;
+      allow create: if isSignedIn() && isValidId(teacherId) && request.auth.uid == teacherId
+        && isValidTeacherProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn() && isValidId(teacherId) && request.auth.uid == teacherId
+        && isValidTeacherProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'school', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /questions/{questionId} {
+      allow get: if isSignedIn() && isValidId(questionId) && existing().ownerUid == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerUid == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(questionId)
+        && isValidQuestion(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn() && isValidId(questionId)
+        && existing().ownerUid == request.auth.uid
+        && isValidQuestion(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'semester', 'topic', 'subtopic', 'difficulty', 'type',
+          'prompt', 'excerpt', 'imageUrl', 'options', 'correctAnswer',
+          'answerScheme', 'explanation', 'hint', 'points', 'isDemo', 'updatedAt'
+        ]);
+      allow delete: if isSignedIn() && isValidId(questionId) && existing().ownerUid == request.auth.uid;
+    }
+
+    match /matches/{matchId} {
+      allow get: if isSignedIn() && isValidId(matchId) && existing().teacherUid == request.auth.uid;
+      allow list: if isSignedIn() && existing().teacherUid == request.auth.uid;
+      allow create: if isSignedIn() && isValidId(matchId)
+        && isValidMatch(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isSignedIn() && isValidId(matchId)
+        && existing().teacherUid == request.auth.uid
+        && existing().status != 'finished'
+        && isValidMatch(incoming())
+        && incoming().teacherUid == existing().teacherUid
+        && incoming().roomCode == existing().roomCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'participantCount', 'teamsSummary', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'participantCount', 'teamsSummary', 'questionAnalytics', 'awards', 'updatedAt']))
+        );
+      allow delete: if isSignedIn() && isValidId(matchId) && existing().teacherUid == request.auth.uid;
+
+      match /reflections/{reflectionId} {
+        allow get: if isSignedIn() && isValidId(matchId) && isValidId(reflectionId)
+          && get(/databases/$(database)/documents/matches/$(matchId)).data.teacherUid == request.auth.uid;
+        allow list: if isSignedIn() && isValidId(matchId)
+          && get(/databases/$(database)/documents/matches/$(matchId)).data.teacherUid == request.auth.uid;
+        allow create: if isSignedIn() && isValidId(matchId) && isValidId(reflectionId)
+          && exists(/databases/$(database)/documents/matches/$(matchId))
+          && get(/databases/$(database)/documents/matches/$(matchId)).data.teacherUid == request.auth.uid
+          && isValidReflection(incoming(), matchId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isSignedIn() && isValidId(matchId) && isValidId(reflectionId)
+          && get(/databases/$(database)/documents/matches/$(matchId)).data.teacherUid == request.auth.uid;
+      }
+    }
+  }
+}

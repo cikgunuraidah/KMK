@@ -1,0 +1,8 @@
+{
+  "name": "KMK Battle Arena",
+  "description": "Arena pertandingan akademik berbilang pengguna masa nyata bagi Kesusasteraan Melayu Komunikatif (KMK) STPM — Think Together, Battle Together, Win Together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

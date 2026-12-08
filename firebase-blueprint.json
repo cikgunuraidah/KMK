@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Authenticated teacher profile for KMK Battle Arena.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "school": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "STPM KMK question owned by an authenticated teacher, including protected answer scheme.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "semester": {
+          "type": "string",
+          "enum": ["1", "2", "3"]
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtopic": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["asas", "sederhana", "tinggi"]
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "mcq",
+            "true_false",
+            "matching",
+            "fill_blank",
+            "chronology",
+            "short_response",
+            "kbat",
+            "subjective",
+            "text_excerpt"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "options": {
+          "type": "array",
+          "description": "Up to 8 answer choices or sequence items."
+        },
+        "correctAnswer": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "answerScheme": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "hint": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "points": {
+          "type": "number"
+        },
+        "isDemo": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerUid",
+        "semester",
+        "topic",
+        "difficulty",
+        "type",
+        "prompt",
+        "correctAnswer",
+        "points",
+        "isDemo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Persistent arena battle session, team results, and analytics owned by a teacher.",
+      "type": "object",
+      "properties": {
+        "teacherUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roomCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 12,
+          "pattern": "^[A-Z0-9]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "semester": {
+          "type": "string",
+          "enum": ["1", "2", "3"]
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["lobby", "active", "paused", "finished"]
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "participantCount": {
+          "type": "number"
+        },
+        "teamsSummary": {
+          "type": "array",
+          "description": "Bounded summary of up to 16 teams."
+        },
+        "questionAnalytics": {
+          "type": "array",
+          "description": "Bounded summary of up to 60 questions."
+        },
+        "awards": {
+          "type": "array",
+          "description": "Bounded list of up to 12 special awards."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "teacherUid",
+        "roomCode",
+        "title",
+        "topic",
+        "semester",
+        "mode",
+        "status",
+        "totalQuestions",
+        "participantCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExitTicketReflection": {
+      "title": "ExitTicketReflection",
+      "description": "Student post-match learning reflection stored under the teacher's match record.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "teamName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "newKnowledge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "unmasteredTopic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "teamworkFeedback": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "actionPlan": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "matchId",
+        "teacherUid",
+        "studentName",
+        "teamName",
+        "newKnowledge",
+        "unmasteredTopic",
+        "teamworkFeedback",
+        "actionPlan",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherId}": {
+      "schema": {
+        "$ref": "#/entities/TeacherProfile"
+      },
+      "description": "Authenticated teacher profile documents containing PII (email)."
+    },
+    "/questions/{questionId}": {
+      "schema": {
+        "$ref": "#/entities/Question"
+      },
+      "description": "Teacher-owned question bank including protected answer keys and marking schemes."
+    },
+    "/matches/{matchId}": {
+      "schema": {
+        "$ref": "#/entities/MatchRecord"
+      },
+      "description": "Match records and learning analytics owned by the host teacher."
+    },
+    "/matches/{matchId}/reflections/{reflectionId}": {
+      "schema": {
+        "$ref": "#/entities/ExitTicketReflection"
+      },
+      "description": "Student exit ticket reflections linked to a teacher's match."
+    }
+  }
+}

@@ -1,0 +1,208 @@
+import type { PowerUpCatalogItem, TeamPreset } from '../types/kmk.ts';
+
+export const TEAM_PRESETS: TeamPreset[] = [
+  {
+    id: 'hang-tuah',
+    name: 'Hang Tuah',
+    title: 'Laksamana Ulung Melaka',
+    motto: 'Takkan Melayu Hilang di Dunia',
+    primaryColor: '#F5B942',
+    secondaryColor: '#0EA5E9',
+    avatarImage: '/src/assets/images/avatar_hang_tuah_1796699606129.jpg',
+    crestGlyph: 'keris',
+  },
+  {
+    id: 'puteri-gunung-ledang',
+    name: 'Puteri Gunung Ledang',
+    title: 'Penjaga Puncak Sakti',
+    motto: 'Kebijaksanaan Mengatasi Kekuatan',
+    primaryColor: '#10B981',
+    secondaryColor: '#F5B942',
+    avatarImage: '/src/assets/images/avatar_puteri_ledang_1796699605902.jpg',
+    crestGlyph: 'crown',
+  },
+  {
+    id: 'hang-jebat',
+    name: 'Hang Jebat',
+    title: 'Pendekar Berani Tegas',
+    motto: 'Raja Adil Raja Disembah',
+    primaryColor: '#EF4444',
+    secondaryColor: '#F59E0B',
+    crestGlyph: 'flame',
+  },
+  {
+    id: 'badang',
+    name: 'Badang',
+    title: 'Orang Kuat Sayong',
+    motto: 'Gagah Budi Perkasa Ilmu',
+    primaryColor: '#F97316',
+    secondaryColor: '#FACC15',
+    crestGlyph: 'shield',
+  },
+  {
+    id: 'tun-teja',
+    name: 'Tun Teja',
+    title: 'Seri Inderapura',
+    motto: 'Setia dan Bijaksana',
+    primaryColor: '#A855F7',
+    secondaryColor: '#38BDF8',
+    crestGlyph: 'lotus',
+  },
+  {
+    id: 'tun-fatimah',
+    name: 'Tun Fatimah',
+    title: 'Srikandi Melaka',
+    motto: 'Cekal Berprinsip Menjulang Martabat',
+    primaryColor: '#EC4899',
+    secondaryColor: '#F5B942',
+    crestGlyph: 'sword',
+  },
+  {
+    id: 'awang-sulung',
+    name: 'Awang Sulung Merah Muda',
+    title: 'Pengembara Gelanggang Lautan',
+    motto: 'Berlayar Mencari Ilmu Hakiki',
+    primaryColor: '#06B6D4',
+    secondaryColor: '#3B82F6',
+    crestGlyph: 'compass',
+  },
+  {
+    id: 'anggun-cik-tunggal',
+    name: 'Anggun Cik Tunggal',
+    title: 'Tokoh Lipur Lara',
+    motto: 'Santun Bahasa Tinggi Darjat',
+    primaryColor: '#8B5CF6',
+    secondaryColor: '#F472B6',
+    crestGlyph: 'scroll',
+  },
+  {
+    id: 'hang-nadim',
+    name: 'Hang Nadim',
+    title: 'Cendekiawan Muda Singapura',
+    motto: 'Akal Tajam Mengatasi Todak',
+    primaryColor: '#38BDF8',
+    secondaryColor: '#14B8A6',
+    crestGlyph: 'spark',
+  },
+  {
+    id: 'raja-bersiung',
+    name: 'Raja Bersiung',
+    title: 'Penguasa Legenda Kedah',
+    motto: 'Iktibar Sejarah Memandu Masa Depan',
+    primaryColor: '#DC2626',
+    secondaryColor: '#9333EA',
+    crestGlyph: 'fang',
+  },
+  {
+    id: 'sang-sapurba',
+    name: 'Sang Sapurba',
+    title: 'Leluhur Bukit Siguntang',
+    motto: 'Daulat Ilmu Memacu Tamadun',
+    primaryColor: '#EAB308',
+    secondaryColor: '#1D4ED8',
+    crestGlyph: 'sun',
+  },
+  {
+    id: 'merong-mahawangsa',
+    name: 'Merong Mahawangsa',
+    title: 'Pengasas Langkasuka',
+    motto: 'Merentas Samudera Menjulang Warisan',
+    primaryColor: '#14B8A6',
+    secondaryColor: '#F59E0B',
+    crestGlyph: 'ship',
+  },
+];
+
+export const POWER_UP_CATALOG: PowerUpCatalogItem[] = [
+  {
+    id: 'double_points',
+    name: 'Double Points',
+    description: 'Menggandakan markah jawapan betul untuk pusingan ini.',
+    cost: 120,
+    accentColor: '#F5B942',
+  },
+  {
+    id: 'shield',
+    name: 'Perisai (Shield)',
+    description: 'Melindungi kumpulan daripada kehilangan nyawa jika jawapan salah.',
+    cost: 100,
+    accentColor: '#38BDF8',
+  },
+  {
+    id: 'hint',
+    name: 'Petunjuk (Hint)',
+    description: 'Membuka petunjuk khas untuk soalan semasa pada paparan kumpulan.',
+    cost: 80,
+    accentColor: '#A855F7',
+  },
+  {
+    id: 'extra_time',
+    name: 'Masa Tambahan',
+    description: 'Menambah +15 saat pada pemasa pusingan semasa untuk semua pasukan.',
+    cost: 90,
+    accentColor: '#10B981',
+  },
+  {
+    id: 'second_chance',
+    name: 'Peluang Kedua',
+    description: 'Membenarkan kumpulan menghantar semula jawapan jika cubaan pertama salah.',
+    cost: 110,
+    accentColor: '#F97316',
+  },
+];
+
+export const BATTLE_MODES: Array<{
+  id: import('../types/kmk.ts').BattleMode;
+  name: string;
+  subtitle: string;
+  description: string;
+}> = [
+  {
+    id: 'lightning',
+    name: 'Lightning Battle',
+    subtitle: 'Pantas & Tepat',
+    description: 'Pertandingan menjawab soalan pantas dan tepat dalam tempoh yang ditetapkan.',
+  },
+  {
+    id: 'boss',
+    name: 'Boss Battle',
+    subtitle: 'Cabaran KBAT',
+    description: 'Soalan KBAT yang memerlukan perbincangan, pemikiran kritis dan penyelesaian masalah.',
+  },
+  {
+    id: 'mystery_box',
+    name: 'Mystery Box',
+    subtitle: 'Kotak Misteri',
+    description: 'Kotak misteri beranimasi yang mengandungi cabaran markah, petunjuk atau ganjaran rawak.',
+  },
+  {
+    id: 'duel',
+    name: 'Duel Battle',
+    subtitle: 'Pertarungan Dua Kumpulan',
+    description: 'Pertandingan akademik bersemuka antara dua kumpulan yang dipilih atau teratas.',
+  },
+  {
+    id: 'detective',
+    name: 'Detective Battle',
+    subtitle: 'Kesan Kesalahan',
+    description: 'Pelajar mengenal pasti dan membetulkan kesalahan fakta, huraian atau contoh.',
+  },
+  {
+    id: 'final_showdown',
+    name: 'Final Showdown',
+    subtitle: 'Markah Berganda 2x',
+    description: 'Pusingan penentuan juara dengan peluang memperoleh markah berganda.',
+  },
+  {
+    id: 'random_warrior',
+    name: 'Random Warrior (NHT)',
+    subtitle: 'Pahlawan Rawak',
+    description: 'Sistem memilih seorang ahli kumpulan secara rawak untuk menghantar jawapan selepas perbincangan.',
+  },
+  {
+    id: 'justify',
+    name: 'Justify Your Answer',
+    subtitle: 'Justifikasi +100',
+    description: 'Pelajar memberikan justifikasi bertulis terhadap jawapan untuk markah tambahan guru.',
+  },
+];
